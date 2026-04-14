@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID" },
+        "displayName": { "type": "string", "description": "User's display name" },
+        "email": { "type": "string", "description": "User's email" },
+        "photoURL": { "type": "string", "description": "User's profile photo URL" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Photo": {
+      "title": "Photo",
+      "description": "Uploaded photo with prompt",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique photo ID" },
+        "userId": { "type": "string", "description": "ID of the user who uploaded the photo" },
+        "userName": { "type": "string", "description": "Name of the user who uploaded the photo" },
+        "imageUrl": { "type": "string", "description": "Base64 or URL of the photo" },
+        "prompt": { "type": "string", "description": "The prompt or description for the photo" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Upload time" }
+      },
+      "required": ["userId", "imageUrl", "prompt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/photos/{photoId}": {
+      "schema": "Photo",
+      "description": "Uploaded photo documents"
+    }
+  }
+}

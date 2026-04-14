@@ -1,0 +1,6 @@
+{
+  "name": "PhotoApp",
+  "description": "A photo-sharing app with AI-powered prompts, social features, and a built-in photo editor with Snapseed-like filters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
